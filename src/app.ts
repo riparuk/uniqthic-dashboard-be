@@ -7,6 +7,9 @@ import cors from '@elysiajs/cors'
 import { healthCheck } from './utils/health-check'
 import { AppError, CustomError } from './core/error'
 import { productExampleHandler } from './modules/product-example/handler'
+import { catalogHandler } from './modules/catalog/handler'
+import { productHandler } from './modules/product/handler'
+import { ownershipHandler } from './modules/ownership/handler'
 import { rateLimit } from 'elysia-rate-limit'
 import { logixlysia } from 'logixlysia'
 
@@ -62,6 +65,12 @@ export const app = new Elysia()
 	})
 
 	// Modules
-	.group('/api', (app) => app.use(productExampleHandler))
+	.group('/api', (app) =>
+		app
+			.use(productExampleHandler)
+			.use(catalogHandler)
+			.use(productHandler)
+			.use(ownershipHandler)
+	)
 
 export type App = typeof app

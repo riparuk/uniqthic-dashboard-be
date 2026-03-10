@@ -1,5 +1,13 @@
 {
   "version": "7",
   "dialect": "postgresql",
-  "entries": []
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1773120128589,
+      "tag": "20260310052208_fashion-dashboard",
+      "breakpoints": true
+    }
+  ]
 }
